@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Pictures</RootNamespace>
+    <AssemblyName>Pictures</AssemblyName>
+    <!-- x64 only: the SftTree OCX is hosted in-process and COM interop must be resolved by the
+         64-bit MSBuild. Build with Visual Studio / MSBuild, not "dotnet build". -->
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+    <!-- System DPI awareness (matching the .NET Framework samples) is applied by
+         ApplicationConfiguration.Initialize() in Program.cs. .NET WinForms wants DPI configured
+         here rather than via the legacy manifest's dpiAware, so the shared SftTreeOCXSampleNet.manifest
+         is not referenced. -->
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+
+  <!-- Image assets for the picture demos. Loaded at runtime via ISftPictureObject.LoadImage(file),
+       which uses GDI+ (alpha preserved) and needs no managed image helper. -->
+  <ItemGroup>
+    <Content Include="Resources\logo3.bmp" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\Smile1.bmp" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\Pictures.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\App.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\pic_warn_32.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\pic_world_48.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <COMReference Include="SftTreeLib80">
+      <WrapperTool>tlbimp</WrapperTool>
+      <VersionMinor>0</VersionMinor>
+      <VersionMajor>8</VersionMajor>
+      <Guid>04048830-2be4-4868-8cdc-b8e6fc7815c5</Guid>
+      <Lcid>0</Lcid>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="AxSftTreeLib80">
+      <WrapperTool>aximp</WrapperTool>
+      <VersionMinor>0</VersionMinor>
+      <VersionMajor>8</VersionMajor>
+      <Guid>04048830-2be4-4868-8cdc-b8e6fc7815c5</Guid>
+      <Lcid>0</Lcid>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+
+  <!-- Dropping the SftTree OCX in the designer adds <COMReference> items here for
+       SftTreeLib80 (tlbimp), AxSftTreeLib80 (aximp) and stdole. IMPORTANT: set
+       <EmbedInteropTypes>false</EmbedInteropTypes> on the SftTreeLib80 / AxSftTreeLib80
+       references — SDK-style projects default COMReference embedding to true, which breaks
+       AxHost hosting (the Ax wrapper and the RCW must share one interop assembly identity). -->
+
+</Project>
