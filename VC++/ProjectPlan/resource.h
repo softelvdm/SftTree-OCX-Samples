@@ -1,0 +1,12 @@
+#define IDR_MAINFRAME                   128
+#define IDD_MAIN                        101
+#define IDC_TREE                        1001
+#define IDC_HELPTEXT                    1020
+#define IDC_STATUS                      1021
+#define IDC_OWNER                       1030
+#define IDC_NEWTASK                     1080
+#define IDC_DELETETASK                  1081
+#define IDC_EXPANDALL                   1082
+#define IDC_COLLAPSEALL                 1083
+#define IDC_VALUE                       1110
+#define IDC_START                       1120

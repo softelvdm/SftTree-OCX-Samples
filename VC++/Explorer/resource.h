@@ -1,0 +1,9 @@
+#define IDR_MAINFRAME                   128
+#define IDD_MAIN                        101
+#define IDC_TREE                        1001
+#define IDC_STATUS                      1020
+#define IDC_OPENFILE                    1080
+#define IDC_SHOWFILE                    1081
+#define IDC_COPY                        1082
+#define IDC_PASTE                       1083
+#define IDC_REFRESH                     1084
