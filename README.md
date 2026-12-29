@@ -32,7 +32,7 @@ The documentation's [Samples](https://softelvdm.com/Documentation/SftTree%20OCX%
 
 ## Building the samples
 
-1. Install SftTree/OCX from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftTree%20OCX%208%200?ProductId=3131); the free trial works. Setup installs the product in `C:\Program Files (x86)\Softelvdm\SftTree OCX 8.0`, where the sample projects look for it, and registers the ActiveX control.
+1. Install SftTree/OCX from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftTree%20OCX%208%200?ProductId=3131). The free trial works. Setup installs the product in `C:\Program Files (x86)\Softelvdm\SftTree OCX 8.0`, where the sample projects look for it, and registers the ActiveX control.
 2. Open a sample's `.sln` file in Visual Studio 2019 or later and run it.
 
 The C# and VB.NET samples are .NET Framework 4.8 projects. They reference the control's type library, which Setup registers, and `Softelvdm.OCXHelperV2.dll` in the product's `Redist` folder. The .NET 10 sample builds for x64 only, with Visual Studio or MSBuild rather than `dotnet build`, and needs a Visual Studio version that supports .NET 10.
